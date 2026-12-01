@@ -241,27 +241,24 @@ contains
                                   pumas_am_evap_st_out, pumas_prec_prod_out,        &
                                   pumas_cmeice_out, pumas_deffi_out,                &
                                   pumas_pgamrad_out, pumas_lamcrad_out,             &
-                                  pumas_snowice_in_prec_out,                        &
+                                  pumas_snowice_out,                                &
                                   pumas_scaled_diam_snow_out,                       &
-                                  pumas_graupice_in_prec_out,                       &
-                                  pumas_numgraup_vol_in_prec_out,                   &
+                                  pumas_graupice_out,                               &
+                                  pumas_numgraup_vol_out,                           &
                                   pumas_scaled_diam_graup_out,                      &
                                   pumas_lflx_out, pumas_iflx_out, pumas_gflx_out,   &
                                   pumas_rflx_out, pumas_sflx_out,                   &
-                                  pumas_rainliq_in_prec_out, pumas_reff_rain_out,   &
+                                  pumas_rainliq_out, pumas_reff_rain_out,           &
                                   pumas_reff_snow_out, pumas_reff_grau_out,         &
-                                  pumas_numrain_vol_in_prec_out,                    &
-                                  pumas_numsnow_vol_in_prec_out,                    &
+                                  pumas_numrain_vol_out,                            &
+                                  pumas_numsnow_vol_out,                            &
                                   pumas_refl_out, pumas_arefl_out,                  &
                                   pumas_areflz_out, pumas_frefl_out,                &
                                   pumas_csrfl_out, pumas_acsrfl_out,                &
                                   pumas_fcsrfl_out, pumas_refl10cm_out,             &
                                   pumas_reflz10cm_out, pumas_rercld_out,            &
                                   pumas_ncai_out, pumas_ncal_out,                   &
-                                  pumas_rainliq_out, pumas_snowice_out,             &
-                                  pumas_numrain_vol_out, pumas_numsnow_vol_out,     &
                                   pumas_diam_rain_out, pumas_diam_snow_out,         &
-                                  pumas_graupice_out, pumas_numgraup_vol_out,       &
                                   pumas_diam_graup_out, pumas_freq_graup_out,       &
                                   pumas_freq_snow_out, pumas_freq_rain_out,         &
                                   pumas_frac_ice_out, pumas_frac_cldliq_tend_out,   &
@@ -408,14 +405,14 @@ contains
     real(pumas_r8), intent(out) :: pumas_pgamrad_out(:,:)
     !microphysics cloud particle size distribution slope parameter (1)
     real(pumas_r8), intent(out) :: pumas_lamcrad_out(:,:)
-    !microphysics snow mixing ratio wrt moist air and condensed water of new state in precipitating fraction of gridcell (kg kg-1)
-    real(pumas_r8), intent(out) :: pumas_snowice_in_prec_out(:,:)
+    !microphysics gridbox mean snow mixing ratio wrt moist air and condensed water of new state (kg kg-1)
+    real(pumas_r8), intent(out) :: pumas_snowice_out(:,:)
     !microphysics snow scaled diameter (m)
     real(pumas_r8), intent(out) :: pumas_scaled_diam_snow_out(:,:)
-    !microphysics graupel mixing ratio wrt moist air and condensed water of new state in precipitating fraction of gridcell (kg kg-1)
-    real(pumas_r8), intent(out) :: pumas_graupice_in_prec_out(:,:)
-    !microphysics graupel number concentration of new state in precipitating fraction of gridcell (m-3)
-    real(pumas_r8), intent(out) :: pumas_numgraup_vol_in_prec_out(:,:)
+    !microphysics gridbox mean graupel mixing ratio wrt moist air and condensed water of new state (kg kg-1)
+    real(pumas_r8), intent(out) :: pumas_graupice_out(:,:)
+    !microphysics gridbox mean graupel number concentration of new state (m-3)
+    real(pumas_r8), intent(out) :: pumas_numgraup_vol_out(:,:)
     !microphysics graupel scaled diameter (m)
     real(pumas_r8), intent(out) :: pumas_scaled_diam_graup_out(:,:)
     !microphysics cloud liquid sedimentation flux (kg m-2 s-1)
@@ -428,18 +425,18 @@ contains
     real(pumas_r8), intent(out) :: pumas_rflx_out(:,:)
     !microphysics snow sedimentation flux (kg m-2 s-1)
     real(pumas_r8), intent(out) :: pumas_sflx_out(:,:)
-    !microphysics rain mixing ratio wrt moist air and condensed water of new state in precipitating fraction of gridcell (kg kg-1)
-    real(pumas_r8), intent(out) :: pumas_rainliq_in_prec_out(:,:)
+    !microphysics gridbox mean rain mixing ratio wrt moist air and condensed water of new state (kg kg-1)
+    real(pumas_r8), intent(out) :: pumas_rainliq_out(:,:)
     !microphysics effective radius of stratiform rain particle (um)
     real(pumas_r8), intent(out) :: pumas_reff_rain_out(:,:)
     !microphysics effective radius of stratiform snow particle (um)
     real(pumas_r8), intent(out) :: pumas_reff_snow_out(:,:)
     !microphysics effective radius of stratiform graupel particle (um)
     real(pumas_r8), intent(out) :: pumas_reff_grau_out(:,:)
-    !microphysics rain number concentration of new state in precipitating fraction of gridcell (m-3)
-    real(pumas_r8), intent(out) :: pumas_numrain_vol_in_prec_out(:,:)
-    !microphysics snow number concentration of new state in precipitating fraction of gridcell (m-3)
-    real(pumas_r8), intent(out) :: pumas_numsnow_vol_in_prec_out(:,:)
+    !microphysics gridbox mean rain number concentration of new state (m-3)
+    real(pumas_r8), intent(out) :: pumas_numrain_vol_out(:,:)
+    !microphysics gridbox mean snow number concentration of new state (m-3)
+    real(pumas_r8), intent(out) :: pumas_numsnow_vol_out(:,:)
     !microphysics analytic radar reflectivity at 94 GHz in precipitating fraction of gridcell (dBZ)
     real(pumas_r8), intent(out) :: pumas_refl_out(:,:)
     !microphysics analytic radar reflectivity at 94 GHz (dBZ)
@@ -464,22 +461,10 @@ contains
     real(pumas_r8), intent(out) :: pumas_ncai_out(:,:)
     !microphysics available cloud condensation nuclei number concentration of new state (m-3)
     real(pumas_r8), intent(out) :: pumas_ncal_out(:,:)
-    !microphysics rain mixing ratio wrt moist air and condensed water of new state (kg kg-1)
-    real(pumas_r8), intent(out) :: pumas_rainliq_out(:,:)
-    !microphysics snow mixing ratio wrt moist air and condensed water of new state (kg kg-1)
-    real(pumas_r8), intent(out) :: pumas_snowice_out(:,:)
-    !microphysics rain number concentration of new state (m-3)
-    real(pumas_r8), intent(out) :: pumas_numrain_vol_out(:,:)
-    !microphysics snow number concentration of new state in precipitating fraction of gridcell (m-3)
-    real(pumas_r8), intent(out) :: pumas_numsnow_vol_out(:,:)
     !microphysics average diameter of stratiform rain particle (m)
     real(pumas_r8), intent(out) :: pumas_diam_rain_out(:,:)
     !microphysics average diameter of stratiform snow particle (m)
     real(pumas_r8), intent(out) :: pumas_diam_snow_out(:,:)
-    !microphysics graupel mixing ratio wrt moist air and condensed water of new state (kg kg-1)
-    real(pumas_r8), intent(out) :: pumas_graupice_out(:,:)
-    !microphysics graupel number concentration of new state (m-3)
-    real(pumas_r8), intent(out) :: pumas_numgraup_vol_out(:,:)
     !microphysics average diameter of stratiform graupel particle (m)
     real(pumas_r8), intent(out) :: pumas_diam_graup_out(:,:)
     !microphysics fraction of gridcell with graupel (fraction)
@@ -504,6 +489,16 @@ contains
 
     !Local PUMAS error message
     character(len=128) :: pumas_errstring
+
+    !Core qXout2/nXout2 diagnostics, not exported through CCPP: the core sets
+    !them to qXout/nXout * precip_frac under the same mask as the freqX
+    !outputs, so consumers reconstruct them as qXout*freqX when needed.
+    real(pumas_r8) :: pumas_qrout2(micro_ncol, micro_nlev)
+    real(pumas_r8) :: pumas_qsout2(micro_ncol, micro_nlev)
+    real(pumas_r8) :: pumas_qgout2(micro_ncol, micro_nlev)
+    real(pumas_r8) :: pumas_nrout2(micro_ncol, micro_nlev)
+    real(pumas_r8) :: pumas_nsout2(micro_ncol, micro_nlev)
+    real(pumas_r8) :: pumas_ngout2(micro_ncol, micro_nlev)
 
     !Initialize error message and error code:
     errmsg  = ''
@@ -553,22 +548,22 @@ contains
         pumas_prec_prod_out,                                                   &
         pumas_cmeice_out,                 pumas_deffi_out,                               &
         pumas_pgamrad_out,                pumas_lamcrad_out,                             &
-        pumas_snowice_in_prec_out,    pumas_scaled_diam_snow_out,                &
-        pumas_graupice_in_prec_out,   pumas_numgraup_vol_in_prec_out,            &
+        pumas_snowice_out,            pumas_scaled_diam_snow_out,                &
+        pumas_graupice_out,           pumas_numgraup_vol_out,                    &
         pumas_scaled_diam_graup_out,                                       &
         pumas_lflx_out,                   pumas_iflx_out,                                &
         pumas_gflx_out,                                                        &
-        pumas_rflx_out,                   pumas_sflx_out,           pumas_rainliq_in_prec_out, &
+        pumas_rflx_out,                   pumas_sflx_out,           pumas_rainliq_out, &
         pumas_reff_rain_out,              pumas_reff_snow_out,      pumas_reff_grau_out,           &
-        pumas_numrain_vol_in_prec_out,    pumas_numsnow_vol_in_prec_out,         &
+        pumas_numrain_vol_out,            pumas_numsnow_vol_out,                 &
         pumas_refl_out,                   pumas_arefl_out,          pumas_areflz_out,              &
         pumas_frefl_out,                  pumas_csrfl_out,          pumas_acsrfl_out,              &
         pumas_fcsrfl_out,   pumas_refl10cm_out,     pumas_reflz10cm_out,      pumas_rercld_out,              &
         pumas_ncai_out,                   pumas_ncal_out,                                &
-        pumas_rainliq_out,            pumas_snowice_out,                         &
-        pumas_numrain_vol_out,        pumas_numsnow_vol_out,                     &
+        pumas_qrout2,                 pumas_qsout2,                              &
+        pumas_nrout2,                 pumas_nsout2,                              &
         pumas_diam_rain_out,          pumas_diam_snow_out,                       &
-        pumas_graupice_out,           pumas_numgraup_vol_out, pumas_diam_graup_out,    &
+        pumas_qgout2,                 pumas_ngout2,           pumas_diam_graup_out,    &
         pumas_freq_graup_out,             pumas_freq_snow_out,        pumas_freq_rain_out,         &
         pumas_frac_ice_out,               pumas_frac_cldliq_tend_out,                    &
         micro_proc_rates_out, pumas_errstring,                     &

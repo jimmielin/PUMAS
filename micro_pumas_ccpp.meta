@@ -944,9 +944,10 @@
   type = real
   kind = pumas_r8
   intent = out
-[pumas_snowice_in_prec_out]
-  standard_name = pumas_snow_mixing_ratio_wrt_moist_air_and_condensed_water_of_new_state_in_precipitating_fraction_of_gridcell
-  long_name = microphysics snow mixing ratio wrt moist air and condensed water of new state in precipitating fraction of gridcell
+[pumas_snowice_out]
+  standard_name = pumas_snow_mixing_ratio_wrt_moist_air_and_condensed_water_of_new_state
+  # Grid-box mean (core qsout), not an in-precip value.
+  long_name = microphysics gridbox mean snow mixing ratio wrt moist air and condensed water of new state
   units = kg kg-1
   dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
   type = real
@@ -960,17 +961,19 @@
   type = real
   kind = pumas_r8
   intent = out
-[pumas_graupice_in_prec_out]
-  standard_name = pumas_graupel_water_mixing_ratio_wrt_moist_air_and_condensed_water_of_new_state_in_precipitating_fraction_of_gridcell
-  long_name = microphysics graupel water mixing ratio wrt moist air and condensed water of new state in precipitating fraction of gridcell
+[pumas_graupice_out]
+  standard_name = pumas_graupel_water_mixing_ratio_wrt_moist_air_and_condensed_water_of_new_state
+  # Grid-box mean (core qgout), not an in-precip value.
+  long_name = microphysics gridbox mean graupel water mixing ratio wrt moist air and condensed water of new state
   units = kg kg-1
   dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
   type = real
   kind = pumas_r8
   intent = out
-[pumas_numgraup_vol_in_prec_out]
-  standard_name = pumas_graupel_number_concentration_of_new_state_in_precipitating_fraction_of_gridcell
-  long_name = microphysics graupel number concentration of new state in precipitating fraction of gridcell
+[pumas_numgraup_vol_out]
+  standard_name = pumas_graupel_number_concentration_of_new_state
+  # Grid-box mean (core ngout), not an in-precip value.
+  long_name = microphysics gridbox mean graupel number concentration of new state
   units = m-3
   dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
   type = real
@@ -1024,9 +1027,10 @@
   type = real
   kind = pumas_r8
   intent = out
-[pumas_rainliq_in_prec_out]
-  standard_name = pumas_rain_mixing_ratio_wrt_moist_air_and_condensed_water_of_new_state_in_precipitating_fraction_of_gridcell
-  long_name = microphysics rain mixing ratio wrt moist air and condensed water of new state in precipitating fraction of gridcell
+[pumas_rainliq_out]
+  standard_name = pumas_rain_mixing_ratio_wrt_moist_air_and_condensed_water_of_new_state
+  # Grid-box mean (core qrout), not an in-precip value.
+  long_name = microphysics gridbox mean rain mixing ratio wrt moist air and condensed water of new state
   units = kg kg-1
   dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
   type = real
@@ -1056,17 +1060,19 @@
   type = real
   kind = pumas_r8
   intent = out
-[pumas_numrain_vol_in_prec_out]
-  standard_name = pumas_rain_number_concentration_of_new_state_in_precipitating_fraction_of_gridcell
-  long_name = microphysics rain number concentration of new state in precipitating fraction of gridcell
+[pumas_numrain_vol_out]
+  standard_name = pumas_rain_number_concentration_of_new_state
+  # Grid-box mean (core nrout), not an in-precip value.
+  long_name = microphysics gridbox mean rain number concentration of new state
   units = m-3
   dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
   type = real
   kind = pumas_r8
   intent = out
-[pumas_numsnow_vol_in_prec_out]
-  standard_name = pumas_snow_number_concentration_of_new_state_in_precipitating_fraction_of_gridcell
-  long_name = microphysics snow number concentration of new state in precipitating fraction of gridcell
+[pumas_numsnow_vol_out]
+  standard_name = pumas_snow_number_concentration_of_new_state
+  # Grid-box mean (core nsout), not an in-precip value.
+  long_name = microphysics gridbox mean snow number concentration of new state
   units = m-3
   dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
   type = real
@@ -1168,38 +1174,6 @@
   type = real
   kind = pumas_r8
   intent = out
-[pumas_rainliq_out]
-  standard_name = pumas_rain_mixing_ratio_wrt_moist_air_and_condensed_water_of_new_state
-  long_name = microphysics rain mixing ratio wrt moist air and condensed water of new state
-  units = kg kg-1
-  dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
-  type = real
-  kind = pumas_r8
-  intent = out
-[pumas_snowice_out]
-  standard_name = pumas_snow_mixing_ratio_wrt_moist_air_and_condensed_water_of_new_state
-  long_name = microphysics snow mixing ratio wrt moist air and condensed water of new state
-  units = kg kg-1
-  dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
-  type = real
-  kind = pumas_r8
-  intent = out
-[pumas_numrain_vol_out]
-  standard_name = pumas_rain_number_concentration_of_new_state
-  long_name = microphysics rain number concentration of new state
-  units = m-3
-  dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
-  type = real
-  kind = pumas_r8
-  intent = out
-[pumas_numsnow_vol_out]
-  standard_name = pumas_snow_number_concentration_of_new_state
-  long_name = microphysics snow number concentration of new state
-  units = m-3
-  dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
-  type = real
-  kind = pumas_r8
-  intent = out
 [pumas_diam_rain_out]
   standard_name = pumas_average_diameter_of_stratiform_rain_particle
   long_name = microphysics average diameter of stratiform rain particle
@@ -1212,22 +1186,6 @@
   standard_name = pumas_average_diameter_of_stratiform_snow_crystal
   long_name = microphysics average diameter of stratiform snow particle
   units = m
-  dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
-  type = real
-  kind = pumas_r8
-  intent = out
-[pumas_graupice_out]
-  standard_name = pumas_graupel_water_mixing_ratio_wrt_moist_air_and_condensed_water_of_new_state
-  long_name = microphysics graupel mixing ratio wrt moist air and condensed water of new state
-  units = kg kg-1
-  dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
-  type = real
-  kind = pumas_r8
-  intent = out
-[pumas_numgraup_vol_out]
-  standard_name = pumas_graupel_number_concentration_of_new_state
-  long_name = microphysics graupel number concentration of new state
-  units = m-3
   dimensions = (microphysics_horizontal_loop_extent, microphysics_vertical_layer_dimension)
   type = real
   kind = pumas_r8
